@@ -1,7 +1,7 @@
 import Foundation
 import Testing
 import UIKit
-@testable import Camcam
+@testable import Detent
 
 @MainActor
 struct DesignTokenTests {

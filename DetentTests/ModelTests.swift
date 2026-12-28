@@ -1,8 +1,8 @@
-import CamcamCore
+import DetentCore
 import Foundation
 import SwiftData
 import Testing
-@testable import Camcam
+@testable import Detent
 
 @MainActor
 struct ModelTests {
@@ -10,7 +10,7 @@ struct ModelTests {
     private let context: ModelContext
 
     init() throws {
-        container = try CamcamSchema.makeContainer(inMemory: true)
+        container = try DetentSchema.makeContainer(inMemory: true)
         context = ModelContext(container)
     }
 

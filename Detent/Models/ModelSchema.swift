@@ -1,6 +1,6 @@
 import SwiftData
 
-enum CamcamSchema {
+enum DetentSchema {
     static var models: [any PersistentModel.Type] {
         [ReelProject.self, DayClip.self]
     }

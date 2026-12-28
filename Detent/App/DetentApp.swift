@@ -2,12 +2,12 @@ import SwiftData
 import SwiftUI
 
 @main
-struct CamcamApp: App {
+struct DetentApp: App {
     private let container: ModelContainer
 
     init() {
         do {
-            container = try CamcamSchema.makeContainer()
+            container = try DetentSchema.makeContainer()
         } catch {
             fatalError("Could not open the local store: \(error)")
         }

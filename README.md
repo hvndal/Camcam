@@ -1,20 +1,20 @@
-# Camcam
+# Detent
 
 A calm, offline-first, one-second video diary for iPhone. No servers, no
 accounts, no third-party SDKs.
 
 ## Open and run
 
-Open `Camcam.xcodeproj` in Xcode 26.3 or later and run the `Camcam` scheme on an
+Open `Detent.xcodeproj` in Xcode 26.3 or later and run the `Detent` scheme on an
 iPhone or simulator (iOS 18.0+). There is nothing to install or generate. To run
 on a device, choose your team and change the placeholder bundle identifier
-`com.example.camcam`.
+`com.example.detent`.
 
 ## Test
 
 ```sh
-swift test --package-path Packages/CamcamCore        # pure logic, also runs on Linux
-xcodebuild test -project Camcam.xcodeproj -scheme Camcam \
+swift test --package-path Packages/DetentCore        # pure logic, also runs on Linux
+xcodebuild test -project Detent.xcodeproj -scheme Detent \
   -destination 'platform=iOS Simulator,name=iPhone 17'   # models, tokens, strings
 ```
 
@@ -24,9 +24,9 @@ makes an unsigned release archive, with warnings treated as errors.
 ## Layout
 
 ```
-Camcam/                 app target: App, Design, Models, Resources
-CamcamTests/            Swift Testing, hosted in the app
-Packages/CamcamCore/    Foundation-only logic and its tests
+Detent/                 app target: App, Design, Models, Resources
+DetentTests/            Swift Testing, hosted in the app
+Packages/DetentCore/    Foundation-only logic and its tests
 Design/AppIcon/         icon layers for Icon Composer
 ```
 
@@ -37,6 +37,11 @@ Design/AppIcon/         icon layers for Icon Composer
   forbids embedding in apps). Use SwiftUI's system font designs.
 - Every visible string goes in `Localizable.xcstrings`.
 - Persisted raw values (`MoodPreset`, `ClipSource`) are never renamed.
+
+## Decisions
+
+- The name is Detent: the click of a rotary dial settling on a notch.
+- The free tier is one journal spanning all months, not a single month.
 
 ## Milestones
 

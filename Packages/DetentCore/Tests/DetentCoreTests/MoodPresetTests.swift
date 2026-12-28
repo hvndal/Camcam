@@ -1,4 +1,4 @@
-import CamcamCore
+import DetentCore
 import Testing
 
 struct MoodPresetTests {

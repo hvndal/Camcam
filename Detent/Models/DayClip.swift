@@ -1,4 +1,4 @@
-import CamcamCore
+import DetentCore
 import Foundation
 import SwiftData
 

@@ -1,7 +1,7 @@
-import CamcamCore
+import DetentCore
 import Foundation
 import Testing
-@testable import Camcam
+@testable import Detent
 
 struct LocalizationTests {
     /// A missing catalog entry shows up as the key itself.

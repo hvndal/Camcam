@@ -45,7 +45,7 @@ jobs:
         run: xcodebuild -version && swift --version
 
       - name: Core package tests
-        run: swift test --package-path Packages/CamcamCore -Xswiftc -warnings-as-errors
+        run: swift test --package-path Packages/DetentCore -Xswiftc -warnings-as-errors
 
       - name: Pick a simulator
         id: sim
@@ -69,7 +69,7 @@ jobs:
       - name: App tests
         run: |
           xcodebuild test \
-            -project Camcam.xcodeproj -scheme Camcam \
+            -project Detent.xcodeproj -scheme Detent \
             -destination "id=${{ steps.sim.outputs.udid }}" \
             -derivedDataPath build \
             ${{ matrix.strict }} CODE_SIGNING_ALLOWED=NO
@@ -78,8 +78,8 @@ jobs:
         if: matrix.archive
         run: |
           xcodebuild archive \
-            -project Camcam.xcodeproj -scheme Camcam \
+            -project Detent.xcodeproj -scheme Detent \
             -destination "generic/platform=iOS" \
-            -archivePath build/Camcam.xcarchive \
+            -archivePath build/Detent.xcarchive \
             -derivedDataPath build \
             SWIFT_TREAT_WARNINGS_AS_ERRORS=YES CODE_SIGNING_ALLOWED=NO
