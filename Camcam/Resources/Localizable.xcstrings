@@ -1,0 +1,78 @@
+{
+  "sourceLanguage" : "en",
+  "strings" : {
+    "mood.8mm" : {
+      "comment" : "Mood Dial preset 04: lifted blacks, grain, slowed playback.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "8mm"
+          }
+        }
+      }
+    },
+    "mood.clean" : {
+      "comment" : "Mood Dial preset 01: untouched picture and sound.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Clean"
+          }
+        }
+      }
+    },
+    "mood.noir" : {
+      "comment" : "Mood Dial preset 05: black and white with close mono sound.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Noir"
+          }
+        }
+      }
+    },
+    "mood.rain" : {
+      "comment" : "Mood Dial preset 03: cool highlights and light room reverb.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Rain"
+          }
+        }
+      }
+    },
+    "mood.warm" : {
+      "comment" : "Mood Dial preset 02: golden shadows and soft highs.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Warm"
+          }
+        }
+      }
+    },
+    "sheet.empty.hint" : {
+      "comment" : "Contact sheet hint shown when the month has no clips.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "No clips yet"
+          }
+        }
+      }
+    }
+  },
+  "version" : "1.0"
+}
