@@ -44,6 +44,9 @@ jobs:
       - name: Show toolchain
         run: xcodebuild -version && swift --version
 
+      - name: Check strings
+        run: python3 scripts/check_strings.py
+
       - name: Core package tests
         run: swift test --package-path Packages/DetentCore -Xswiftc -warnings-as-errors
 
@@ -83,3 +86,33 @@ jobs:
             -archivePath build/Detent.xcarchive \
             -derivedDataPath build \
             SWIFT_TREAT_WARNINGS_AS_ERRORS=YES CODE_SIGNING_ALLOWED=NO
+
+      - name: Screenshots
+        if: always() && steps.sim.outputs.udid != ''
+        env:
+          UDID: ${{ steps.sim.outputs.udid }}
+        run: |
+          app=build/Build/Products/Debug-iphonesimulator/Detent.app
+          test -d "$app" || exit 0
+          mkdir -p screenshots
+          xcrun simctl bootstatus "$UDID" -b
+          xcrun simctl install "$UDID" "$app"
+          xcrun simctl status_bar "$UDID" override --time "9:41" --batteryState charged --batteryLevel 100 || true
+          shoot() {
+            xcrun simctl launch --terminate-running-process "$UDID" com.example.detent -DetentDemo "$1"
+            sleep "${3:-12}"
+            xcrun simctl io "$UDID" screenshot --type=png "$PWD/screenshots/$2.png"
+          }
+          xcrun simctl ui "$UDID" appearance light
+          shoot sheet sheet 30
+          for screen in quickadd day trim capture; do shoot "$screen" "$screen"; done
+          xcrun simctl ui "$UDID" appearance dark
+          shoot sheet sheet-dark
+          shoot trim trim-dark
+
+      - uses: actions/upload-artifact@v7
+        if: always()
+        with:
+          name: screenshots-ios-${{ matrix.ios }}
+          path: screenshots/
+          if-no-files-found: warn

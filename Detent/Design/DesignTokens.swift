@@ -46,6 +46,7 @@ enum DesignTokens {
     /// System designs only: Apple fonts are never bundled (TN3214).
     enum Typography {
         static let editorialTitle = Font.system(.largeTitle, design: .serif)
+        static let sheetTitle = Font.system(.title3, design: .serif)
         static let frameNumber = Font.system(.caption2, design: .monospaced).monospacedDigit()
         static let stamp = Font.system(.caption, design: .monospaced).monospacedDigit()
         static let dialTick = Font.system(.caption2, design: .monospaced, weight: .medium).monospacedDigit()
@@ -63,6 +64,31 @@ enum DesignTokens {
 
     enum Stroke {
         static let hairline: CGFloat = 0.5
+        static let outline: CGFloat = 1
+    }
+
+    /// Measurements of a contact sheet frame.
+    enum Frame {
+        static let columns = 3
+        /// Portrait, so faces survive the crop from 9:16.
+        static let aspectRatio: CGFloat = 3 / 4
+        static let footageDot: CGFloat = 6
+        static let perforationDash: [CGFloat] = [3, 3]
+        static let perforationOpacity: Double = 0.45
+        static let lockedOpacity: Double = 0.35
+        /// Longest edge, in pixels, of a decoded thumbnail.
+        static let thumbnailPixels: CGFloat = 640
+    }
+
+    enum Control {
+        static let target: CGFloat = 44
+        static let recordRing: CGFloat = 72
+        static let recordDot: CGFloat = 56
+        static let recordStop: CGFloat = 28
+        static let quickAddHeight: CGFloat = 220
+        static let filmstripHeight: CGFloat = 56
+        static let filmstripFrames = 8
+        static let filmstripPixels: CGFloat = 160
     }
 
     enum Spacing {

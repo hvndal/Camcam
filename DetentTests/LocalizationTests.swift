@@ -13,7 +13,18 @@ struct LocalizationTests {
         #expect(!name.hasPrefix("mood."))
     }
 
-    @Test func emptySheetHintIsLocalized() {
-        #expect(String(localized: "sheet.empty.hint") != "sheet.empty.hint")
+    @Test func formattedKeysResolve() {
+        #expect(String(localized: "length.seconds \(2)") == "2s")
+        #expect(String(localized: "tile.empty \("May 1")") == "May 1, empty. Add a clip")
+    }
+
+    /// Without these the system terminates the app at the permission prompt.
+    @Test(arguments: [
+        "NSCameraUsageDescription", "NSMicrophoneUsageDescription", "NSPhotoLibraryUsageDescription",
+    ])
+    func permissionReasonsArePresent(key: String) throws {
+        let reason = try #require(Bundle.main.object(forInfoDictionaryKey: key) as? String)
+
+        #expect(!reason.isEmpty)
     }
 }

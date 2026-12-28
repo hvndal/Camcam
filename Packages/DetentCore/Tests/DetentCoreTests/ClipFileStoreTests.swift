@@ -65,6 +65,19 @@ struct ClipFileStoreTests {
         #expect(try names(in: store) == ["importing.mov", "kept.mov"])
     }
 
+    /// An empty reference set usually means the records did not load, and
+    /// deleting everything on that basis would destroy the diary.
+    @Test func orphanCleanupWithNothingReferencedKeepsEverything() throws {
+        defer { try? FileManager.default.removeItem(at: root) }
+        let store = ClipFileStore(root: root)
+        try store.prepare()
+        let now = Date(timeIntervalSince1970: 1_800_000_000)
+        try write("a.mov", in: store, modified: now.addingTimeInterval(-7200))
+
+        #expect(try store.removeOrphans(referenced: [], olderThan: 3600, now: now) == [])
+        #expect(try names(in: store) == ["a.mov"])
+    }
+
     @Test func orphanCleanupWithoutADirectoryDoesNothing() throws {
         let store = ClipFileStore(root: root)
 

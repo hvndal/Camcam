@@ -1,6 +1,258 @@
 {
   "sourceLanguage" : "en",
   "strings" : {
+    "add.pick" : {
+      "comment" : "Button: add an existing video or Live Photo to an empty day.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pick from Photos"
+          }
+        }
+      }
+    },
+    "add.shoot" : {
+      "comment" : "Button: open the camera for an empty day.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Shoot 1s Clip"
+          }
+        }
+      }
+    },
+    "capture.cancel" : {
+      "comment" : "Closes the camera.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Cancel"
+          }
+        }
+      }
+    },
+    "capture.denied" : {
+      "comment" : "Shown when camera permission was refused.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Camera access is off. Turn it on in Settings to shoot a clip."
+          }
+        }
+      }
+    },
+    "capture.failed" : {
+      "comment" : "Alert after a failed recording.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Recording didn’t finish. Try again."
+          }
+        }
+      }
+    },
+    "capture.flip" : {
+      "comment" : "Accessibility label: front or back camera.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Switch camera"
+          }
+        }
+      }
+    },
+    "capture.length" : {
+      "comment" : "Label of the 1, 2 or 3 second picker.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Clip length"
+          }
+        }
+      }
+    },
+    "capture.ok" : {
+      "comment" : "Dismisses an alert.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "OK"
+          }
+        }
+      }
+    },
+    "capture.openSettings" : {
+      "comment" : "Opens the system Settings page for this app.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Open Settings"
+          }
+        }
+      }
+    },
+    "capture.record" : {
+      "comment" : "Accessibility label of the record button.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Record"
+          }
+        }
+      }
+    },
+    "capture.retake" : {
+      "comment" : "Discards the take and reopens the camera.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Retake"
+          }
+        }
+      }
+    },
+    "capture.unavailable" : {
+      "comment" : "Shown when there is no camera.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "No camera is available on this device."
+          }
+        }
+      }
+    },
+    "capture.use" : {
+      "comment" : "Keeps the take just recorded.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Use Clip"
+          }
+        }
+      }
+    },
+    "day.close" : {
+      "comment" : "Closes a day.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Done"
+          }
+        }
+      }
+    },
+    "day.delete" : {
+      "comment" : "Deletes a day’s clip.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Delete"
+          }
+        }
+      }
+    },
+    "day.delete.confirm" : {
+      "comment" : "Confirmation before deleting.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Delete this day’s clip? This can’t be undone."
+          }
+        }
+      }
+    },
+    "day.delete.failed" : {
+      "comment" : "Alert after a failed delete.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "That clip couldn’t be deleted."
+          }
+        }
+      }
+    },
+    "day.replace" : {
+      "comment" : "Chooses a different clip for a day.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Replace"
+          }
+        }
+      }
+    },
+    "import.failed" : {
+      "comment" : "Alert after a failed import or save.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "That clip couldn’t be added."
+          }
+        }
+      }
+    },
+    "import.preparing" : {
+      "comment" : "Shown while a picked video is copied or cut.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Preparing clip…"
+          }
+        }
+      }
+    },
+    "length.seconds %lld" : {
+      "comment" : "Short clip length, e.g. 1s.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%llds"
+          }
+        }
+      }
+    },
     "mood.8mm" : {
       "comment" : "Mood Dial preset 04: lifted blacks, grain, slowed playback.",
       "extractionState" : "manual",
@@ -61,14 +313,182 @@
         }
       }
     },
-    "sheet.empty.hint" : {
-      "comment" : "Contact sheet hint shown when the month has no clips.",
+    "sheet.nextMonth" : {
+      "comment" : "Accessibility label.",
       "extractionState" : "manual",
       "localizations" : {
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "No clips yet"
+            "value" : "Next month"
+          }
+        }
+      }
+    },
+    "sheet.previousMonth" : {
+      "comment" : "Accessibility label.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Previous month"
+          }
+        }
+      }
+    },
+    "sheet.settings" : {
+      "comment" : "Accessibility label of the gear button.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Settings"
+          }
+        }
+      }
+    },
+    "sheet.showFootage" : {
+      "comment" : "Asks for Photos access to mark days that have video.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Show days with footage"
+          }
+        }
+      }
+    },
+    "sheet.tab.autofill" : {
+      "comment" : "Bottom navigation: fill empty days from Photos.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Auto-Fill"
+          }
+        }
+      }
+    },
+    "sheet.tab.reel" : {
+      "comment" : "Bottom navigation: export.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Reel"
+          }
+        }
+      }
+    },
+    "sheet.tab.sheet" : {
+      "comment" : "Bottom navigation: the contact sheet.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sheet"
+          }
+        }
+      }
+    },
+    "tile.empty %@" : {
+      "comment" : "VoiceOver label of an empty day; %@ is the date.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@, empty. Add a clip"
+          }
+        }
+      }
+    },
+    "tile.filled %@" : {
+      "comment" : "VoiceOver label of a filled day; %@ is the date.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@, has a clip"
+          }
+        }
+      }
+    },
+    "tile.footage %@" : {
+      "comment" : "VoiceOver label of an empty day with footage.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@, empty. Photos has footage"
+          }
+        }
+      }
+    },
+    "tile.future %@" : {
+      "comment" : "VoiceOver label of a future day.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@, not yet"
+          }
+        }
+      }
+    },
+    "trim.cancel" : {
+      "comment" : "Closes the trimmer.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Cancel"
+          }
+        }
+      }
+    },
+    "trim.position" : {
+      "comment" : "Accessibility label of the trim filmstrip.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Clip start"
+          }
+        }
+      }
+    },
+    "trim.title" : {
+      "comment" : "Title of the trimmer.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Trim"
+          }
+        }
+      }
+    },
+    "trim.use" : {
+      "comment" : "Saves the selected seconds.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Use Clip"
           }
         }
       }

@@ -30,11 +30,18 @@ public struct DayKey: RawRepresentable, Hashable, Comparable, Codable, Sendable 
         rawValue = (parts.year ?? 1) * 10_000 + (parts.month ?? 1) * 100 + (parts.day ?? 1)
     }
 
+    /// Local noon on this day: an instant that formats back to the same date,
+    /// even where a daylight saving change skips midnight.
+    public func date(in timeZone: TimeZone = .current) -> Date {
+        let components = DateComponents(year: year, month: month, day: day, hour: 12)
+        return Self.gregorian(in: timeZone).date(from: components) ?? .distantPast
+    }
+
     public static func < (lhs: DayKey, rhs: DayKey) -> Bool {
         lhs.rawValue < rhs.rawValue
     }
 
-    private static func gregorian(in timeZone: TimeZone) -> Calendar {
+    static func gregorian(in timeZone: TimeZone) -> Calendar {
         var calendar = Calendar(identifier: .gregorian)
         calendar.timeZone = timeZone
         return calendar

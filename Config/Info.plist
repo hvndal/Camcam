@@ -1,8 +1,17 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
 <plist version="1.0">
-<!-- Only the keys that build settings cannot express. The rest is generated. -->
+<!-- Only the keys that build settings cannot express. The rest is generated.
+     Permission strings are translated in InfoPlist.xcstrings. -->
 <dict>
+	<key>NSCameraUsageDescription</key>
+	<string>Detent uses the camera to shoot your one-second clips. They stay on this iPhone.</string>
+	<key>NSMicrophoneUsageDescription</key>
+	<string>Detent records sound with your clips. It stays on this iPhone.</string>
+	<key>NSPhotoLibraryUsageDescription</key>
+	<string>Detent finds the days that already have video, on this iPhone only. Nothing is uploaded.</string>
+	<key>PHPhotoLibraryPreventAutomaticLimitedAccessAlert</key>
+	<true/>
 	<key>UILaunchScreen</key>
 	<dict>
 		<key>UIColorName</key>

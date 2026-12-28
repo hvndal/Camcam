@@ -44,7 +44,9 @@ public struct ClipFileStore: Sendable {
         now: Date = .now
     ) throws -> [String] {
         let manager = FileManager.default
-        guard manager.fileExists(atPath: directory.path) else { return [] }
+        // Nothing referenced more often means the records failed to load than
+        // that every file is junk, so delete nothing.
+        guard !referenced.isEmpty, manager.fileExists(atPath: directory.path) else { return [] }
 
         var removed: [String] = []
         for name in try manager.contentsOfDirectory(atPath: directory.path) where !referenced.contains(name) {
