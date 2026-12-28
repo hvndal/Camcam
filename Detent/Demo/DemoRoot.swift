@@ -44,7 +44,13 @@ struct DemoRoot: View {
             DesignTokens.Palette.canvas.color
                 .ignoresSafeArea()
                 .task {
-                    do { seeded = try await seed() } catch { print("Demo seeding failed: \(error)") }
+                    do {
+                        seeded = try await seed()
+                        // Tells the screenshot script the data is in place.
+                        try Data().write(to: URL.temporaryDirectory.appending(path: "demo-ready"))
+                    } catch {
+                        print("Demo seeding failed: \(error)")
+                    }
                 }
         }
     }
