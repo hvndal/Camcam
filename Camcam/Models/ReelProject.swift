@@ -34,6 +34,8 @@ final class ReelProject {
     ///
     /// The replaced clip's media stays on disk until orphan cleanup.
     func add(_ clip: DayClip, in context: ModelContext, replacingExisting: Bool = false) throws {
+        // Filing a clip that is already here must not count as a collision.
+        if clips.contains(where: { $0 === clip }) { return }
         if let existing = self.clip(on: clip.day) {
             guard replacingExisting else { throw Failure.dayOccupied(clip.day) }
             clips.removeAll { $0 === existing }

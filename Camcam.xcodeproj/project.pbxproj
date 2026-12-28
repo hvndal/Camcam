@@ -146,9 +146,9 @@
 				CODE_SIGN_STYLE = "Automatic";
 				CURRENT_PROJECT_VERSION = "1";
 				GENERATE_INFOPLIST_FILE = "YES";
+				INFOPLIST_FILE = "Config/Info.plist";
 				INFOPLIST_KEY_CFBundleDisplayName = "Camcam";
 				INFOPLIST_KEY_UIApplicationSceneManifest_Generation = "YES";
-				INFOPLIST_KEY_UILaunchScreen_Generation = "YES";
 				INFOPLIST_KEY_UISupportedInterfaceOrientations = "UIInterfaceOrientationPortrait";
 				LD_RUNPATH_SEARCH_PATHS = (
 					"$(inherited)",
@@ -172,9 +172,9 @@
 				CODE_SIGN_STYLE = "Automatic";
 				CURRENT_PROJECT_VERSION = "1";
 				GENERATE_INFOPLIST_FILE = "YES";
+				INFOPLIST_FILE = "Config/Info.plist";
 				INFOPLIST_KEY_CFBundleDisplayName = "Camcam";
 				INFOPLIST_KEY_UIApplicationSceneManifest_Generation = "YES";
-				INFOPLIST_KEY_UILaunchScreen_Generation = "YES";
 				INFOPLIST_KEY_UISupportedInterfaceOrientations = "UIInterfaceOrientationPortrait";
 				LD_RUNPATH_SEARCH_PATHS = (
 					"$(inherited)",
