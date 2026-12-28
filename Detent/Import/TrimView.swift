@@ -90,14 +90,15 @@ struct TrimView: View {
             let pointsPerSecond: Double = duration > 0 ? Double(geometry.size.width) / duration : 0
 
             ZStack(alignment: .leading) {
-                HStack(spacing: DesignTokens.Stroke.hairline) {
-                    ForEach(frames.indices, id: \.self) { index in
-                        DesignTokens.Palette.surface.color
-                            .overlay { Image(decorative: frames[index], scale: 1).resizable().scaledToFill() }
-                            .clipped()
+                // Dimmed footage, with the chosen window left at full strength.
+                frameStrip
+                    .opacity(DesignTokens.Frame.lockedOpacity)
+                frameStrip
+                    .mask(alignment: .leading) {
+                        Rectangle()
+                            .frame(width: selected.duration * pointsPerSecond)
+                            .offset(x: selected.start * pointsPerSecond)
                     }
-                }
-                .opacity(DesignTokens.Frame.lockedOpacity)
 
                 Rectangle()
                     .strokeBorder(DesignTokens.Palette.inkPrimary.color, lineWidth: DesignTokens.Stroke.outline * 2)
@@ -141,6 +142,16 @@ struct TrimView: View {
             let step: TimeInterval = direction == .increment ? 0.5 : -0.5
             start = window(start: start + step, duration: duration).start
             previewStart = start
+        }
+    }
+
+    private var frameStrip: some View {
+        HStack(spacing: DesignTokens.Stroke.hairline) {
+            ForEach(frames.indices, id: \.self) { index in
+                DesignTokens.Palette.surface.color
+                    .overlay { Image(decorative: frames[index], scale: 1).resizable().scaledToFill() }
+                    .clipped()
+            }
         }
     }
 

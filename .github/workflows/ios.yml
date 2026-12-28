@@ -122,3 +122,35 @@ jobs:
           name: screenshots-ios-${{ matrix.ios }}
           path: screenshots/
           if-no-files-found: warn
+
+      # A simulator crash leaves only "Restarting after unexpected exit" in the
+      # test log. The report on the host has the reason and the stack.
+      - name: Crash reports
+        if: failure()
+        run: |
+          mkdir -p crashes
+          sleep 20
+          cp ~/Library/Logs/DiagnosticReports/Detent*.ips crashes/ 2>/dev/null || true
+          python3 - <<'PY'
+          import glob, json
+          reports = sorted(glob.glob("crashes/*.ips"))
+          print(len(reports), "crash report(s)")
+          for path in reports[:2]:
+              report = json.loads(open(path).read().split("\n", 1)[1])
+              print("==", path)
+              for key in ("exception", "termination", "asi", "lastExceptionBacktrace"):
+                  if key in report:
+                      print(key, json.dumps(report[key])[:900])
+              images = report.get("usedImages", [])
+              for frame in report["threads"][report.get("faultingThread", 0)]["frames"][:40]:
+                  image = images[frame["imageIndex"]].get("name", "?")
+                  where = frame.get("symbol", hex(frame.get("imageOffset", 0)))
+                  print(f'  {image:34} {where}  {frame.get("sourceFile", "")}:{frame.get("sourceLine", "")}')
+          PY
+
+      - uses: actions/upload-artifact@v7
+        if: failure()
+        with:
+          name: crashes-ios-${{ matrix.ios }}
+          path: crashes/
+          if-no-files-found: warn
