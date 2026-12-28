@@ -47,6 +47,29 @@ enum MediaTools {
             start: CMTime(seconds: window.start, preferredTimescale: 600),
             duration: CMTime(seconds: window.duration, preferredTimescale: 600)
         )
-        try await session.export(to: destination, as: .mov)
+        try await (session as any CompletionExporting).exportWithCompletionHandler(to: destination, as: .mov)
+    }
+}
+
+// Do not use `export(to:as:)` while iOS 18 is supported. Before iOS 26 it is
+// compiled into the app from a Swift 5 overlay, whose continuation does not
+// match the one Swift 6 code links in, and it crashes with EXC_BAD_ACCESS.
+// https://forums.swift.org/t/84024
+//
+// The protocol is here only so that calling the older API, which is marked
+// deprecated, does not warn.
+private protocol CompletionExporting {
+    func exportWithCompletionHandler(to url: URL, as fileType: AVFileType) async throws
+}
+
+extension AVAssetExportSession: CompletionExporting {
+    @available(iOS, deprecated: 18.0, message: "Wraps the completion handler export")
+    fileprivate func exportWithCompletionHandler(to url: URL, as fileType: AVFileType) async throws {
+        outputURL = url
+        outputFileType = fileType
+        await withCheckedContinuation { continuation in
+            exportAsynchronously { continuation.resume() }
+        }
+        guard status == .completed else { throw error ?? MediaTools.Failure.cannotExport }
     }
 }
