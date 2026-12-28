@@ -3,6 +3,11 @@ import SwiftUI
 /// Floating navigation. Auto-Fill arrives in M3 and Reel in M5.
 struct PillBar: View {
     var body: some View {
+        // Capped like a system tab bar; the large content viewer covers the rest.
+        chrome.dynamicTypeSize(...DynamicTypeSize.accessibility1)
+    }
+
+    @ViewBuilder private var chrome: some View {
         if #available(iOS 26.0, *) {
             GlassEffectContainer {
                 items.glassEffect(.regular.interactive(), in: .capsule)
@@ -49,6 +54,7 @@ struct PillBar: View {
                     .frame(minHeight: DesignTokens.Control.target)
             }
             .buttonStyle(.plain)
+            .accessibilityShowsLargeContentViewer()
         }
     }
 }

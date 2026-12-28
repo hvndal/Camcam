@@ -49,6 +49,18 @@
         }
       }
     },
+    "capture.discard" : {
+      "comment" : "Throws away a take that could not be saved.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Discard"
+          }
+        }
+      }
+    },
     "capture.failed" : {
       "comment" : "Alert after a failed recording.",
       "extractionState" : "manual",
@@ -129,6 +141,30 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Retake"
+          }
+        }
+      }
+    },
+    "capture.saveFailed" : {
+      "comment" : "Alert title; the take is kept for another try.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "That take couldn’t be saved."
+          }
+        }
+      }
+    },
+    "capture.tryAgain" : {
+      "comment" : "Retries saving a take.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Try Again"
           }
         }
       }
@@ -217,6 +253,18 @@
         }
       }
     },
+    "import.cancel" : {
+      "comment" : "Stops preparing a picked video.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Cancel"
+          }
+        }
+      }
+    },
     "import.failed" : {
       "comment" : "Alert after a failed import or save.",
       "extractionState" : "manual",
@@ -237,6 +285,18 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Preparing clip…"
+          }
+        }
+      }
+    },
+    "import.saving" : {
+      "comment" : "Shown while a clip is being written.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Saving clip…"
           }
         }
       }
@@ -441,6 +501,18 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "%@, not yet"
+          }
+        }
+      }
+    },
+    "tile.today" : {
+      "comment" : "VoiceOver value of today’s tile.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Today"
           }
         }
       }

@@ -36,6 +36,25 @@ struct ContactSheetView: View {
         case add(ClipRequest)
     }
 
+    private enum Busy {
+        case preparing
+        case saving
+    }
+
+    /// A camera take that has not been filed yet.
+    private struct Take {
+        let url: URL
+        let length: ClipLength
+        let request: ClipRequest
+    }
+
+    /// What to do once a full-screen cover has finished closing.
+    private enum CoverResult {
+        case take(Take)
+        case trimmed(TrimSource, TrimWindow, ClipLength)
+        case unreadable
+    }
+
     @Environment(\.clipStore) private var store
     @Environment(\.modelContext) private var context
     @Environment(\.scenePhase) private var scenePhase
@@ -49,7 +68,11 @@ struct ContactSheetView: View {
     @State private var picking: ClipRequest?
     @State private var isPickerShown = false
     @State private var pickedItem: PhotosPickerItem?
-    @State private var isPreparing = false
+    /// While set, days cannot be opened: a second flow would collide with the first.
+    @State private var busy: Busy?
+    @State private var preparing: Task<Void, Never>?
+    @State private var coverResult: CoverResult?
+    @State private var unsavedTake: Take?
     @State private var failure: LocalizedStringKey?
 
     init(footage: PhotoFootage = PhotoFootage(), sheet: SheetRoute? = nil, cover: CoverRoute? = nil) {
@@ -61,6 +84,16 @@ struct ContactSheetView: View {
     var body: some View {
         VStack(spacing: 0) {
             header
+                .alert(
+                    "capture.saveFailed",
+                    isPresented: Binding(get: { unsavedTake != nil }, set: { if !$0 { unsavedTake = nil } }),
+                    presenting: unsavedTake
+                ) { take in
+                    Button("capture.tryAgain") { save(take) }
+                    Button("capture.discard", role: .destructive) {
+                        try? FileManager.default.removeItem(at: take.url)
+                    }
+                }
             ScrollView {
                 if footage.canAskForAccess {
                     Button("sheet.showFootage") {
@@ -71,12 +104,13 @@ struct ContactSheetView: View {
                 }
                 MonthGrid(month: month, today: today, footage: footage.days, onSelect: select)
                     .id(month)
+                    .disabled(busy != nil)
             }
         }
         .background(DesignTokens.Palette.canvas.color)
         .safeAreaInset(edge: .bottom) {
             VStack(spacing: DesignTokens.Spacing.small) {
-                if isPreparing { preparingNotice }
+                if let busy { notice(for: busy) }
                 PillBar()
             }
             .padding(.bottom, DesignTokens.Spacing.small)
@@ -89,7 +123,7 @@ struct ContactSheetView: View {
             Task { await footage.refresh(month) }
         }
         .sheet(item: $sheet, onDismiss: runFollowUp, content: sheetContent)
-        .fullScreenCover(item: $cover, content: coverContent)
+        .fullScreenCover(item: $cover, onDismiss: handleCoverResult, content: coverContent)
         .photosPicker(
             isPresented: $isPickerShown,
             selection: $pickedItem,
@@ -100,7 +134,7 @@ struct ContactSheetView: View {
         .onChange(of: pickedItem) {
             guard let item = pickedItem, let request = picking else { return }
             pickedItem = nil
-            Task { await prepare(item, for: request) }
+            prepare(item, for: request)
         }
         .alert(failure ?? "import.failed", isPresented: Binding(get: { failure != nil }, set: { if !$0 { failure = nil } })) {
             Button("capture.ok", role: .cancel) {}
@@ -113,7 +147,7 @@ struct ContactSheetView: View {
                 monthButton("chevron.backward", label: "sheet.previousMonth") {
                     month = month.previous
                 }
-                Text(month.days.first?.date() ?? .now, format: .dateTime.month(.wide).year())
+                Text(verbatim: (month.days.first?.date() ?? .now).formatted(Date.FormatStyle.sheet().month(.wide).year()))
                     .font(DesignTokens.Typography.editorialTitle)
                     .foregroundStyle(DesignTokens.Palette.inkPrimary.color)
                     .lineLimit(1)
@@ -145,14 +179,21 @@ struct ContactSheetView: View {
         .accessibilityLabel(Text(label))
     }
 
-    private var preparingNotice: some View {
-        Text("import.preparing")
-            .font(DesignTokens.Typography.label)
-            .foregroundStyle(DesignTokens.Palette.inkPrimary.color)
-            .padding(.horizontal, DesignTokens.Spacing.medium)
-            .frame(minHeight: DesignTokens.Control.target)
-            .background(DesignTokens.Palette.surface.color)
-            .clipShape(RoundedRectangle(cornerRadius: DesignTokens.Radius.frame))
+    private func notice(for state: Busy) -> some View {
+        let message: LocalizedStringKey = state == .preparing ? "import.preparing" : "import.saving"
+        return HStack(spacing: DesignTokens.Spacing.medium) {
+            Text(message)
+            // A download from iCloud can take a while, so it can be abandoned.
+            if state == .preparing {
+                Button("import.cancel", action: cancelPreparing)
+            }
+        }
+        .font(DesignTokens.Typography.label)
+        .foregroundStyle(DesignTokens.Palette.inkPrimary.color)
+        .padding(.horizontal, DesignTokens.Spacing.medium)
+        .frame(minHeight: DesignTokens.Control.target)
+        .background(DesignTokens.Palette.surface.color)
+        .clipShape(RoundedRectangle(cornerRadius: DesignTokens.Radius.frame))
     }
 
     @ViewBuilder private func sheetContent(_ route: SheetRoute) -> some View {
@@ -174,20 +215,30 @@ struct ContactSheetView: View {
         switch route {
         case .capture(let request):
             CameraCaptureView { url, length in
-                save {
-                    try await $0.adoptRecording(at: url, length: length, request: request)
-                }
+                busy = .saving
+                coverResult = .take(Take(url: url, length: length, request: request))
             }
         case .trim(let source):
             TrimView(source: source) { window, length in
-                save {
-                    defer { try? FileManager.default.removeItem(at: source.url) }
-                    try await $0.importVideo(
-                        at: source.url, window: window, length: length,
-                        request: source.request, assetIdentifier: source.assetIdentifier
-                    )
-                }
+                busy = .saving
+                coverResult = .trimmed(source, window, length)
+            } onUnreadable: {
+                coverResult = .unreadable
             }
+        }
+    }
+
+    /// Saving starts only once the cover is gone, so an alert has somewhere to appear.
+    private func handleCoverResult() {
+        guard let result = coverResult else { return }
+        coverResult = nil
+        switch result {
+        case .take(let take):
+            save(take)
+        case .trimmed(let source, let window, let length):
+            save(source, window: window, length: length)
+        case .unreadable:
+            failure = "import.failed"
         }
     }
 
@@ -218,27 +269,59 @@ struct ContactSheetView: View {
         }
     }
 
-    private func prepare(_ item: PhotosPickerItem, for request: ClipRequest) async {
-        isPreparing = true
-        defer { isPreparing = false }
-        do {
-            let url = try await PickedMedia.videoURL(for: item)
-            cover = .trim(TrimSource(request: request, url: url, assetIdentifier: item.itemIdentifier))
-        } catch {
-            failure = "import.failed"
+    private func prepare(_ item: PhotosPickerItem, for request: ClipRequest) {
+        busy = .preparing
+        preparing = Task {
+            do {
+                let url = try await PickedMedia.videoURL(for: item)
+                // Cancelled while it downloaded: nothing else will claim the copy.
+                if Task.isCancelled {
+                    try? FileManager.default.removeItem(at: url)
+                    return
+                }
+                busy = nil
+                cover = .trim(TrimSource(request: request, url: url, assetIdentifier: item.itemIdentifier))
+            } catch {
+                guard !Task.isCancelled else { return }
+                busy = nil
+                failure = "import.failed"
+            }
         }
     }
 
-    private func save(_ work: @escaping @MainActor (ClipSaver) async throws -> Void) {
+    private func cancelPreparing() {
+        preparing?.cancel()
+        preparing = nil
+        busy = nil
+    }
+
+    private func save(_ take: Take) {
+        busy = .saving
         let saver = ClipSaver(store: store, context: context)
         Task {
-            isPreparing = true
-            defer { isPreparing = false }
             do {
-                try await work(saver)
+                try await saver.adoptRecording(at: take.url, length: take.length, request: take.request)
+            } catch {
+                unsavedTake = take
+            }
+            busy = nil
+        }
+    }
+
+    private func save(_ source: TrimSource, window: TrimWindow, length: ClipLength) {
+        busy = .saving
+        let saver = ClipSaver(store: store, context: context)
+        Task {
+            do {
+                try await saver.importVideo(
+                    at: source.url, window: window, length: length,
+                    request: source.request, assetIdentifier: source.assetIdentifier
+                )
             } catch {
                 failure = "import.failed"
             }
+            try? FileManager.default.removeItem(at: source.url)
+            busy = nil
         }
     }
 }

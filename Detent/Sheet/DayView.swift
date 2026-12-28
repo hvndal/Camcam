@@ -24,7 +24,7 @@ struct DayView: View {
     var body: some View {
         VStack(spacing: DesignTokens.Spacing.medium) {
             HStack {
-                Text(day.date(), format: .dateTime.weekday(.wide).month(.wide).day())
+                Text(verbatim: day.date().formatted(Date.FormatStyle.sheet().weekday(.wide).month(.wide).day()))
                     .font(DesignTokens.Typography.sheetTitle)
                     .accessibilityAddTraits(.isHeader)
                 Spacer()

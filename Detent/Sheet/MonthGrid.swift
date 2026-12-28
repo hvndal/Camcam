@@ -43,6 +43,7 @@ struct MonthGrid: View {
                 .buttonStyle(.plain)
                 .disabled(tile.content == .future)
                 .accessibilityLabel(Text(label(for: tile)))
+                .accessibilityValue(tile.isToday ? Text("tile.today") : Text(verbatim: ""))
             }
             // Blank paper to finish the last row, so the rules stay hairlines.
             ForEach(0..<fillers, id: \.self) { _ in
@@ -57,7 +58,7 @@ struct MonthGrid: View {
     }
 
     private func label(for tile: SheetDay) -> LocalizedStringResource {
-        let date = tile.day.date().formatted(.dateTime.month(.wide).day())
+        let date = tile.day.date().formatted(Date.FormatStyle.sheet().month(.wide).day())
         return switch tile.content {
         case .filled: "tile.filled \(date)"
         case .empty(hasFootage: true): "tile.footage \(date)"

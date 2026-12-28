@@ -1,3 +1,5 @@
+import AVFoundation
+import DetentCore
 import SwiftData
 import SwiftUI
 
@@ -6,6 +8,11 @@ struct DetentApp: App {
     private let container: ModelContainer
 
     init() {
+        // Nothing is in flight yet, so leftovers from a killed run can go.
+        ScratchSpace().purge()
+        // Watching a clip must not stop the music that is already playing.
+        try? AVAudioSession.sharedInstance().setCategory(.ambient)
+
         do {
             #if DEBUG
             container = try DetentSchema.makeContainer(inMemory: DemoScreen.requested != nil)

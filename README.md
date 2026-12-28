@@ -19,7 +19,11 @@ xcodebuild test -project Detent.xcodeproj -scheme Detent \
 ```
 
 CI (`.github/workflows/ios.yml`) runs both on iOS 27 and iOS 18 simulators and
-makes an unsigned release archive, with warnings treated as errors.
+makes an unsigned release archive. It also uploads screenshots.
+
+Debug builds can open a seeded screen directly, using synthetic footage and a
+throwaway store: launch with `-DetentDemo` and one of `sheet`, `quickadd`,
+`day`, `trim` or `capture`.
 
 ## Layout
 
@@ -35,7 +39,8 @@ Design/AppIcon/         icon layers for Icon Composer
 - Privacy label stays "Data Not Collected".
 - Never bundle an Apple font (Apple TN3214) or an Adobe Fonts font (its licence
   forbids embedding in apps). Use SwiftUI's system font designs.
-- Every visible string goes in `Localizable.xcstrings`.
+- Every visible string goes in `Localizable.xcstrings` (permission prompts in
+  `InfoPlist.xcstrings`). `scripts/check_strings.py` enforces it.
 - Persisted raw values (`MoodPreset`, `ClipSource`) are never renamed.
 
 ## Decisions

@@ -115,6 +115,18 @@ struct ClipSaverTests {
         #expect(storedFiles() == [clip.mediaFileName])
     }
 
+    @Test func aTakeThatCannotBeFiledIsKept() async throws {
+        try await saver.adoptRecording(at: movie(seconds: 1), length: .one, request: request())
+        let take = try await movie(seconds: 1)
+
+        await #expect(throws: ReelProject.Failure.self) {
+            try await saver.adoptRecording(at: take, length: .one, request: request())
+        }
+
+        #expect(FileManager.default.fileExists(atPath: take.path))
+        #expect(storedFiles().count == 1)
+    }
+
     @Test func deletingRemovesTheRecordAndTheFile() async throws {
         try await saver.adoptRecording(at: movie(seconds: 1), length: .one, request: request())
 

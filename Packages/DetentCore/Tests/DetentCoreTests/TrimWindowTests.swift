@@ -36,3 +36,17 @@ struct TrimWindowTests {
         #expect(ClipLength.options(forSourceDuration: 0.5) == [.one])
     }
 }
+
+struct RecordedTakeTests {
+    @Test func aTakeThatRanItsLengthIsAccepted() {
+        #expect(ClipLength.one.accepts(recordedDuration: 0.97))
+        #expect(ClipLength.three.accepts(recordedDuration: 3.02))
+    }
+
+    /// A phone call can end a recording early and still report success.
+    @Test func aTakeCutShortIsRejected() {
+        #expect(!ClipLength.one.accepts(recordedDuration: 0.4))
+        #expect(!ClipLength.three.accepts(recordedDuration: 2.5))
+        #expect(!ClipLength.one.accepts(recordedDuration: .nan))
+    }
+}

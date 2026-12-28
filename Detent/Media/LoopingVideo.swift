@@ -13,6 +13,8 @@ struct LoopingVideo: UIViewRepresentable {
 
     func updateUIView(_ view: PlayerView, context: Context) {
         view.load(url, window: window)
+        // Backgrounding pauses the player, and nothing else restarts it.
+        if context.environment.scenePhase == .active { view.resume() }
     }
 
     static func dismantleUIView(_ view: PlayerView, coordinator: ()) {
@@ -49,6 +51,10 @@ struct LoopingVideo: UIViewRepresentable {
                 guard let duration = try? await asset.load(.duration), !Task.isCancelled else { return }
                 self?.play(asset, duration: duration, window: newWindow)
             }
+        }
+
+        func resume() {
+            if player.currentItem != nil, player.timeControlStatus == .paused { player.play() }
         }
 
         func stop() {

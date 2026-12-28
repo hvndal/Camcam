@@ -44,6 +44,15 @@ final class CameraModel {
         do {
             let url = try await service.record(seconds: length.seconds)
             await service.stop()
+            let recorded = (try? await MediaTools.duration(of: url)) ?? 0
+            guard length.accepts(recordedDuration: recorded) else {
+                // Interrupted part way: offer a fresh take, not a stub.
+                try? FileManager.default.removeItem(at: url)
+                recordingFailed = true
+                phase = .starting
+                await start()
+                return
+            }
             phase = .review(url)
         } catch {
             phase = .ready

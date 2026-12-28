@@ -15,6 +15,12 @@ public struct TrimWindow: Hashable, Sendable {
 }
 
 public extension ClipLength {
+    /// Whether a camera take ran long enough to count as this length. An
+    /// interrupted recording can end early and still report success.
+    func accepts(recordedDuration: TimeInterval) -> Bool {
+        recordedDuration >= seconds - 0.25
+    }
+
     /// The lengths worth offering for a source. There is always at least one.
     static func options(forSourceDuration duration: TimeInterval) -> [ClipLength] {
         // Live Photos and camera takes can run a few frames short.

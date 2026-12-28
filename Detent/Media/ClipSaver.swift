@@ -37,11 +37,12 @@ struct ClipSaver {
         }
     }
 
-    /// Files a camera take, which is already the right length.
+    /// Files a camera take, which is already the right length. The take stays
+    /// where it is unless filing succeeds, because it exists nowhere else.
     func adoptRecording(at source: URL, length: ClipLength, request: ClipRequest) async throws {
         try await add(request: request) { destination in
-            try FileManager.default.moveItem(at: source, to: destination)
-            // A moved file keeps its old date; orphan cleanup goes by date.
+            try FileManager.default.copyItem(at: source, to: destination)
+            // A copy keeps the old date; orphan cleanup goes by date.
             try FileManager.default.setAttributes([.modificationDate: Date.now], ofItemAtPath: destination.path)
         } record: { fileName, duration in
             DayClip(
@@ -49,6 +50,7 @@ struct ClipSaver {
                 source: .camera, sourceDurationSeconds: duration, length: length
             )
         }
+        try? FileManager.default.removeItem(at: source)
     }
 
     func delete(_ clip: DayClip) throws {

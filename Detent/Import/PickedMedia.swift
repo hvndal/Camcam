@@ -1,4 +1,5 @@
 import CoreTransferable
+import DetentCore
 import Photos
 import PhotosUI
 import SwiftUI
@@ -13,9 +14,7 @@ struct PickedMovie: Transferable {
             SentTransferredFile(movie.url)
         } importing: { received in
             // The received file only exists inside this closure.
-            let copy = URL.temporaryDirectory
-                .appending(path: UUID().uuidString)
-                .appendingPathExtension(received.file.pathExtension)
+            let copy = ScratchSpace().newURL(fileExtension: received.file.pathExtension)
             try FileManager.default.copyItem(at: received.file, to: copy)
             return PickedMovie(url: copy)
         }
@@ -41,7 +40,7 @@ enum PickedMedia {
         guard let photo = try await item.loadTransferable(type: PHLivePhoto.self),
               let video = PHAssetResource.assetResources(for: photo).first(where: { $0.type == .pairedVideo })
         else { throw Failure.noVideo }
-        let url = URL.temporaryDirectory.appending(path: "\(UUID().uuidString).mov")
+        let url = ScratchSpace().newURL(fileExtension: "mov")
         try await PHAssetResourceManager.default().writeData(for: video, toFile: url, options: nil)
         return url
     }

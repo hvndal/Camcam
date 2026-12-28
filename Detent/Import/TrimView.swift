@@ -13,6 +13,8 @@ struct TrimSource: Identifiable {
 struct TrimView: View {
     let source: TrimSource
     let onUse: (TrimWindow, ClipLength) -> Void
+    /// The picked video could not be read.
+    let onUnreadable: () -> Void
 
     @Environment(\.dismiss) private var dismiss
     @State private var duration: TimeInterval?
@@ -27,7 +29,10 @@ struct TrimView: View {
     var body: some View {
         VStack(spacing: DesignTokens.Spacing.medium) {
             HStack {
-                Button("trim.cancel") { dismiss() }
+                Button("trim.cancel") {
+                    discardSource()
+                    dismiss()
+                }
                 Spacer()
                 Text("trim.title")
                     .font(DesignTokens.Typography.sheetTitle)
@@ -149,8 +154,15 @@ struct TrimView: View {
         return "\(selected.start.formatted(format)) – \((selected.start + selected.duration).formatted(format)) / \(duration.formatted(format))"
     }
 
+    /// The source is a copy made for this screen. `onUse` takes it over.
+    private func discardSource() {
+        try? FileManager.default.removeItem(at: source.url)
+    }
+
     private func load() async {
         guard let total = try? await MediaTools.duration(of: source.url), total > 0 else {
+            discardSource()
+            onUnreadable()
             dismiss()
             return
         }

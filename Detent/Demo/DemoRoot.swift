@@ -56,7 +56,7 @@ struct DemoRoot: View {
         let saver = ClipSaver(store: store, context: context)
 
         for (number, day) in pick([0, 1, 3, 4, 6, 8, 9, 10, 13, 14, 15, 18, 20, 21, 22, 25]).enumerated() {
-            let take = URL.temporaryDirectory.appending(path: "\(UUID().uuidString).mov")
+            let take = ScratchSpace().newURL(fileExtension: "mov")
             let colour = SyntheticMovie.filmColours[number % SyntheticMovie.filmColours.count]
             try await SyntheticMovie.write(to: take, seconds: 1, colours: [colour])
             try await saver.adoptRecording(at: take, length: .one, request: ClipRequest(day: day, replacing: false))
@@ -73,7 +73,7 @@ struct DemoRoot: View {
         case .day:
             sheet = .day(past.first ?? today)
         case .trim:
-            let source = URL.temporaryDirectory.appending(path: "\(UUID().uuidString).mov")
+            let source = ScratchSpace().newURL(fileExtension: "mov")
             try await SyntheticMovie.write(to: source, seconds: 6, colours: SyntheticMovie.filmColours)
             cover = .trim(TrimSource(
                 request: ClipRequest(day: open, replacing: false), url: source, assetIdentifier: nil

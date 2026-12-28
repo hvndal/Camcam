@@ -1,4 +1,5 @@
 @preconcurrency import AVFoundation
+import DetentCore
 import Foundation
 
 /// Hands the capture session to the preview layer. The session is only
@@ -23,6 +24,7 @@ actor CameraService {
     private let session: AVCaptureSession
     private let output = AVCaptureMovieFileOutput()
     private var videoInput: AVCaptureDeviceInput?
+    private var audioInput: AVCaptureDeviceInput?
     private var rotation: AVCaptureDevice.RotationCoordinator?
     private var recorder: RecordingDelegate?
     private var position: AVCaptureDevice.Position = .back
@@ -39,8 +41,15 @@ actor CameraService {
     }
 
     func start(withAudio: Bool) throws {
-        if withAudio { try activateAudio() }
-        if !isConfigured { try configure(withAudio: withAudio) }
+        // A call can hold the audio session. A silent clip beats no camera.
+        var audio = withAudio
+        if audio {
+            do { try activateAudio() } catch { audio = false }
+        }
+        // Set before any input is added, or the session rewrites the audio setup.
+        session.automaticallyConfiguresApplicationAudioSession = false
+        if !isConfigured { try configure() }
+        setMicrophone(enabled: audio)
         if !session.isRunning { session.startRunning() }
     }
 
@@ -84,7 +93,7 @@ actor CameraService {
         let delegate = RecordingDelegate()
         recorder = delegate
         defer { recorder = nil }
-        let url = URL.temporaryDirectory.appending(path: "\(UUID().uuidString).mov")
+        let url = ScratchSpace().newURL(fileExtension: "mov")
         output.startRecording(to: url, recordingDelegate: delegate)
         for try await finished in delegate.results {
             return finished
@@ -95,7 +104,6 @@ actor CameraService {
     /// The session must not reconfigure audio itself, or AirPods drop to the
     /// phone-call profile. A2DP only: AirPods keep playing, the iPhone records.
     private func activateAudio() throws {
-        session.automaticallyConfiguresApplicationAudioSession = false
         let audio = AVAudioSession.sharedInstance()
         try audio.setCategory(.playAndRecord, mode: .videoRecording, options: [.allowBluetoothA2DP])
         try audio.setActive(true)
@@ -104,19 +112,29 @@ actor CameraService {
         }
     }
 
-    private func configure(withAudio: Bool) throws {
-        session.automaticallyConfiguresApplicationAudioSession = false
+    private func configure() throws {
         session.beginConfiguration()
         defer { session.commitConfiguration() }
         session.sessionPreset = .high
         try useCamera(at: position)
-        if withAudio, let microphone = AVCaptureDevice.default(for: .audio) {
-            let input = try AVCaptureDeviceInput(device: microphone)
-            if session.canAddInput(input) { session.addInput(input) }
-        }
         guard session.canAddOutput(output) else { throw Failure.unavailable }
         session.addOutput(output)
         isConfigured = true
+    }
+
+    private func setMicrophone(enabled: Bool) {
+        guard enabled != (audioInput != nil) else { return }
+        session.beginConfiguration()
+        defer { session.commitConfiguration() }
+        if let audioInput {
+            session.removeInput(audioInput)
+            self.audioInput = nil
+        } else if let microphone = AVCaptureDevice.default(for: .audio),
+                  let input = try? AVCaptureDeviceInput(device: microphone),
+                  session.canAddInput(input) {
+            session.addInput(input)
+            audioInput = input
+        }
     }
 
     private func useCamera(at newPosition: AVCaptureDevice.Position) throws {

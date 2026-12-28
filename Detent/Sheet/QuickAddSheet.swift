@@ -6,9 +6,19 @@ struct QuickAddSheet: View {
     let onShoot: () -> Void
     let onPick: () -> Void
 
+    @Environment(\.dynamicTypeSize) private var typeSize
+
     var body: some View {
+        ScrollView {
+            content
+        }
+        .background(DesignTokens.Palette.canvas.color)
+        .presentationDetents(typeSize.isAccessibilitySize ? [.large] : [.height(DesignTokens.Control.quickAddHeight)])
+    }
+
+    private var content: some View {
         VStack(spacing: DesignTokens.Spacing.small) {
-            Text(request.day.date(), format: .dateTime.weekday(.wide).month(.wide).day())
+            Text(verbatim: request.day.date().formatted(Date.FormatStyle.sheet().weekday(.wide).month(.wide).day()))
                 .font(DesignTokens.Typography.sheetTitle)
                 .foregroundStyle(DesignTokens.Palette.inkPrimary.color)
                 .accessibilityAddTraits(.isHeader)
@@ -18,8 +28,6 @@ struct QuickAddSheet: View {
         }
         .buttonStyle(DraftButtonStyle())
         .padding(DesignTokens.Spacing.large)
-        .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .top)
-        .background(DesignTokens.Palette.canvas.color)
-        .presentationDetents([.height(DesignTokens.Control.quickAddHeight)])
+        .frame(maxWidth: .infinity)
     }
 }
