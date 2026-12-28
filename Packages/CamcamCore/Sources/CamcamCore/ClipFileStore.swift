@@ -25,7 +25,9 @@ public struct ClipFileStore: Sendable {
     }
 
     public func url(forFileName name: String) throws -> URL {
-        guard !name.isEmpty, name != ".", name != "..", !name.contains("/") else {
+        // Separators are checked byte by byte, as the file system sees them.
+        let forbidden: [UInt8] = [UInt8(ascii: "/"), 0]
+        guard !name.isEmpty, name != ".", name != "..", !name.utf8.contains(where: forbidden.contains) else {
             throw Failure.invalidFileName
         }
         return directory.appending(path: name, directoryHint: .notDirectory)

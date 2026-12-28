@@ -38,7 +38,9 @@ struct ClipFileStoreTests {
         #expect(first.hasSuffix(".mov"))
     }
 
-    @Test(arguments: ["", ".", "..", "../escape.mov", "nested/clip.mov"])
+    // The last two slip past a `Character`-based check: "/" joined to a
+    // combining accent is one grapheme, and a NUL truncates the file path.
+    @Test(arguments: ["", ".", "..", "../escape.mov", "nested/clip.mov", "../\u{301}x", "..\u{0}"])
     func namesThatLeaveTheDirectoryAreRejected(name: String) {
         let store = ClipFileStore(root: root)
 

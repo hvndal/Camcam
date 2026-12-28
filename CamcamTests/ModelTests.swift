@@ -69,6 +69,19 @@ struct ModelTests {
         #expect(project.clips.map(\.mediaFileName) == ["b.mov"])
     }
 
+    @Test(arguments: [false, true])
+    func filingTheSameClipAgainKeepsIt(replacingExisting: Bool) throws {
+        let project = makeProject()
+        let clip = try makeClip(day: 2026_12_28, file: "a.mov")
+        try project.add(clip, in: context)
+        try context.save()
+
+        try project.add(clip, in: context, replacingExisting: replacingExisting)
+
+        #expect(try savedClips().map(\.mediaFileName) == ["a.mov"])
+        #expect(project.clips.count == 1)
+    }
+
     @Test func deletingAReelDeletesItsClips() throws {
         let project = makeProject()
         try project.add(makeClip(day: 2026_12_27, file: "a.mov"), in: context)

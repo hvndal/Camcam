@@ -1,3 +1,4 @@
+import Foundation
 import Testing
 import UIKit
 @testable import Camcam
@@ -16,5 +17,15 @@ struct DesignTokenTests {
     func colourFollowsTheAppearance(token: DesignTokens.Palette) {
         #expect(hex(token.uiColor, .light) == token.hex.light)
         #expect(hex(token.uiColor, .dark) == token.hex.dark)
+    }
+
+    /// The first frame the user sees must already be canvas, not white or black.
+    @Test func launchScreenUsesTheCanvasColour() throws {
+        let launchScreen = try #require(Bundle.main.object(forInfoDictionaryKey: "UILaunchScreen") as? [String: Any])
+        let name = try #require(launchScreen["UIColorName"] as? String)
+        let colour = try #require(UIColor(named: name))
+
+        #expect(hex(colour, .light) == DesignTokens.Palette.canvas.hex.light)
+        #expect(hex(colour, .dark) == DesignTokens.Palette.canvas.hex.dark)
     }
 }
