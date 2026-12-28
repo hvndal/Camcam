@@ -50,5 +50,6 @@ Design/AppIcon/         icon layers for Icon Composer
 
 ## Milestones
 
-M1 foundation ✅ · M2 contact sheet and capture · M3 Auto-Fill · M4 Mood Dial ·
+M1 foundation ✅ · M2 contact sheet and capture ✅ (camera and Photos import not
+yet tried on a real iPhone) · M3 Auto-Fill · M4 Mood Dial ·
 M5 export · M6 Pro and settings · M7 tests and archive · then motion and haptics.
